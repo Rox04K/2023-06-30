@@ -24,6 +24,8 @@ class View(ft.UserControl):
         self._page.controls.append(self._title)
 
         self._ddSquadra = ft.Dropdown(label="Squadra", hint_text="Squadra")
+        self._controller.fillDDSquadra()
+
         self._ddAnno = ft.Dropdown(label="Anno", hint_text="Anno")
         self._btnCreaGrafo = ft.ElevatedButton(text="Crea Grafo", on_click=self._controller.handleCreaGrafo)
 
@@ -40,7 +42,8 @@ class View(ft.UserControl):
 
         self._txtInK = ft.TextField(label="Tifosi")
         self._btnCerca = ft.ElevatedButton(text="Simula Tifosi",
-                                           on_click=self._controller.handleCerca)
+                                           on_click=self._controller.handleCerca,
+                                           disabled=True)
         row3 = ft.Row([ft.Container(self._txtInK, width=250), ft.Container(self._btnCerca, width=250)], alignment=ft.MainAxisAlignment.CENTER)
 
         self._page.controls.append(row1)
